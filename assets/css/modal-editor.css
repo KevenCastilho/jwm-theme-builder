@@ -1,0 +1,181 @@
+/* modal-editor.css — XML editor modal styles */
+
+#xml-editor-modal .modal-dialog {
+  max-width: min(1100px, 95vw);
+  max-height: 90vh;
+  margin: 5vh auto;
+}
+
+#xml-editor-modal .modal-content {
+  background: var(--clr-panel);
+  border: 1px solid var(--clr-border-hi);
+  border-radius: var(--radius-md);
+  color: var(--clr-text);
+  height: calc(90vh - 0px);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+
+#xml-editor-modal .modal-header {
+  background: var(--clr-panel-alt);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 10px 14px;
+  flex-shrink: 0;
+}
+
+#xml-editor-modal .modal-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--clr-text-hi);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#xml-editor-modal .modal-title .icon { color: var(--clr-danger); }
+
+#xml-editor-modal .btn-close {
+  filter: invert(.7);
+}
+
+#xml-editor-modal .modal-body {
+  flex: 1;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Editor tabs ── */
+.editor-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--clr-border);
+  background: var(--clr-panel-alt);
+  flex-shrink: 0;
+}
+
+.editor-tab {
+  padding: 6px 14px;
+  font-size: 12px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--clr-text-dim);
+  border-bottom: 2px solid transparent;
+  transition: all var(--transition);
+}
+
+.editor-tab:hover { color: var(--clr-text); }
+.editor-tab.active {
+  color: var(--clr-accent-hi);
+  border-bottom-color: var(--clr-accent-hi);
+}
+
+/* ── XML status bar ── */
+#xml-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: var(--clr-inset);
+  border-bottom: 1px solid var(--clr-border);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+#xml-valid-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#xml-valid-indicator .icon { width: 13px; height: 13px; }
+#xml-valid-indicator.valid { color: var(--clr-success-hi); }
+#xml-valid-indicator.invalid { color: var(--clr-danger-hi); }
+
+#xml-error-msg {
+  color: var(--clr-danger-hi);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#xml-line-count { margin-left: auto; color: var(--clr-text-dim); }
+
+/* ── Editor area ── */
+.editor-area {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Edit pane */
+#xml-edit-pane {
+  width: 100%; height: 100%;
+  display: flex;
+  overflow: hidden;
+}
+
+#xml-textarea {
+  width: 100%; height: 100%;
+  background: #0d0d0d;
+  color: #abb2bf;
+  border: none;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  resize: none;
+  outline: none;
+  tab-size: 2;
+}
+
+#xml-textarea:focus { outline: none; }
+
+/* View pane */
+#xml-view-pane {
+  width: 100%; height: 100%;
+  overflow: auto;
+  background: #0d0d0d;
+}
+
+#xml-view-pane pre {
+  margin: 0;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre;
+  background: transparent !important;
+}
+
+#xml-view-pane code { background: transparent !important; }
+
+/* ── Modal footer ── */
+#xml-editor-modal .modal-footer {
+  background: var(--clr-panel-alt);
+  border-top: 1px solid var(--clr-border);
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+#xml-editor-modal .footer-left { margin-right: auto; }
+
+#xml-editor-modal .modal-footer .btn {
+  font-size: 12px;
+  padding: 5px 14px;
+}
+
+/* Bootstrap modal backdrop */
+.modal-backdrop { background-color: rgba(0,0,0,.75) !important; }
+
+/* Override highlight.js dark background to match */
+.hljs { background: #0d0d0d !important; }

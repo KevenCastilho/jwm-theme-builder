@@ -1,0 +1,338 @@
+/* forms.css — Form elements, fields, accordions */
+
+/* ── Accordion overrides ── */
+.accordion { --bs-accordion-bg: transparent; --bs-accordion-border-color: var(--clr-border); }
+
+.accordion-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.accordion-item:last-child { border-bottom: none; }
+
+.accordion-button {
+  background: var(--clr-panel-alt) !important;
+  color: var(--clr-text) !important;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.accordion-button:not(.collapsed) {
+  background: linear-gradient(to right, var(--clr-accent-dim), var(--clr-panel-alt)) !important;
+  color: var(--clr-text-hi) !important;
+  border-bottom: 1px solid var(--clr-accent);
+}
+
+.accordion-button::after {
+  filter: invert(0.7) sepia(1) hue-rotate(180deg);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.accordion-button .acc-icon {
+  width: 14px;
+  height: 14px;
+  color: var(--clr-text-dim);
+  flex-shrink: 0;
+}
+
+.accordion-button:not(.collapsed) .acc-icon { color: var(--clr-accent-hi); }
+
+.accordion-body {
+  background: var(--clr-panel);
+  padding: 10px 10px 12px;
+}
+
+/* Hidden accordions during search */
+.accordion-item.search-hidden { display: none; }
+.accordion-item.search-visible { display: block; }
+
+/* ── Field group ── */
+.field-group {
+  margin-bottom: 10px;
+  position: relative;
+}
+
+.field-group:last-child { margin-bottom: 0; }
+
+.field-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--clr-text-dim);
+  margin-bottom: 3px;
+  font-weight: 500;
+}
+
+.field-label .help-icon {
+  width: 13px;
+  height: 13px;
+  color: var(--clr-border-hi);
+  cursor: help;
+  flex-shrink: 0;
+  transition: color var(--transition);
+}
+
+.field-label .help-icon:hover,
+.field-label .help-icon:focus { color: var(--clr-accent-hi); }
+
+/* ── Inputs ── */
+.jwm-input,
+.jwm-select,
+.jwm-textarea {
+  width: 100%;
+  background: var(--clr-inset);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  color: var(--clr-text);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  padding: 4px 7px;
+  transition: border-color var(--transition);
+}
+
+.jwm-input:focus,
+.jwm-select:focus,
+.jwm-textarea:focus {
+  border-color: var(--clr-accent);
+  outline: none;
+  background: #161616;
+}
+
+.jwm-input.is-invalid,
+.jwm-select.is-invalid,
+.jwm-textarea.is-invalid {
+  border-color: var(--clr-danger-hi);
+}
+
+.jwm-input[type="color"] {
+  padding: 2px;
+  height: 26px;
+  cursor: pointer;
+}
+
+.jwm-input[type="range"] {
+  padding: 0;
+  height: auto;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  accent-color: var(--clr-accent);
+}
+
+.range-with-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.range-with-value input[type="range"] { flex: 1; }
+.range-with-value .range-val {
+  min-width: 36px;
+  text-align: right;
+  font-size: 11px;
+  color: var(--clr-text-dim);
+  font-family: var(--font-mono);
+}
+
+.jwm-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  padding-right: 24px;
+}
+
+.jwm-textarea {
+  resize: vertical;
+  min-height: 54px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ── Checkbox / switch ── */
+.jwm-check-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.jwm-check-wrap input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--clr-accent);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.jwm-switch-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.jwm-switch {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.jwm-switch input { opacity: 0; width: 0; height: 0; }
+
+.jwm-switch-slider {
+  position: absolute;
+  inset: 0;
+  background: var(--clr-border);
+  border-radius: 9px;
+  transition: background var(--transition);
+  cursor: pointer;
+}
+
+.jwm-switch-slider::before {
+  content: '';
+  position: absolute;
+  left: 3px; top: 3px;
+  width: 12px; height: 12px;
+  background: var(--clr-text-dim);
+  border-radius: 50%;
+  transition: transform var(--transition), background var(--transition);
+}
+
+.jwm-switch input:checked + .jwm-switch-slider { background: var(--clr-accent-dim); }
+.jwm-switch input:checked + .jwm-switch-slider::before {
+  transform: translateX(16px);
+  background: var(--clr-accent-hi);
+}
+
+/* ── Inline field row ── */
+.field-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.field-row .field-group { flex: 1; min-width: 0; }
+
+/* ── Mask checkboxes ── */
+.mask-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mask-checkboxes label {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 11px;
+  background: var(--clr-inset);
+  transition: all var(--transition);
+}
+
+.mask-checkboxes label:hover { border-color: var(--clr-accent); }
+.mask-checkboxes label input { accent-color: var(--clr-accent); }
+
+/* ── Add item button ── */
+.add-item-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  font-size: 11px;
+  border: 1px dashed var(--clr-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--clr-text-dim);
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+  margin-top: 6px;
+  transition: all var(--transition);
+}
+
+.add-item-btn:hover {
+  border-color: var(--clr-accent);
+  color: var(--clr-accent-hi);
+  background: var(--clr-accent-dim);
+}
+
+.add-item-btn .icon { width: 12px; height: 12px; }
+
+/* ── Complex item card ── */
+.item-card {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.item-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  background: var(--clr-panel-alt);
+  border-bottom: 1px solid var(--clr-border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.item-card-header .item-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--clr-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.item-card-header .item-actions { display: flex; gap: 3px; }
+
+.item-card-body { padding: 8px; background: var(--clr-panel); }
+
+/* ── Popup enabled checkboxes ── */
+.popup-enabled-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* ── Warning callout ── */
+.callout-warn {
+  padding: 5px 8px;
+  background: rgba(122,92,0,.15);
+  border-left: 3px solid var(--clr-warn-hi);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 11px;
+  color: var(--clr-warn-hi);
+  margin-top: 4px;
+}
+
+.callout-info {
+  padding: 5px 8px;
+  background: var(--clr-accent-dim);
+  border-left: 3px solid var(--clr-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 11px;
+  color: #a0c8f0;
+  margin-top: 4px;
+}

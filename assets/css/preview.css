@@ -1,0 +1,456 @@
+/* preview.css — JWM desktop simulation */
+
+#jwm-preview {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  font-family: var(--preview-font, 'Liberation Sans', sans-serif);
+  font-size: 12px;
+}
+
+/* ── Desktop background ── */
+#jwm-desktop {
+  position: absolute;
+  inset: 0;
+  background: var(--preview-bg, #111827);
+  z-index: 0;
+}
+
+/* ── Windows ── */
+.jwm-window {
+  position: absolute;
+  background: var(--win-bg, #c0c0c0);
+  border: var(--win-border-w, 2px) solid var(--win-border-color, #888);
+  border-radius: var(--win-corner, 0px);
+  box-shadow: 2px 2px 8px rgba(0,0,0,.6), inset 1px 1px 0 rgba(255,255,255,.15);
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  min-width: 120px;
+  min-height: 60px;
+  transition: box-shadow .1s;
+}
+
+.jwm-window.win-active {
+  z-index: 20;
+  box-shadow: 3px 3px 14px rgba(0,0,0,.8), inset 1px 1px 0 rgba(255,255,255,.2);
+}
+
+.jwm-window.win-inactive {
+  opacity: .9;
+}
+
+.jwm-window.win-shaded .win-body { display: none; }
+
+/* ── Title bar ── */
+.win-titlebar {
+  display: flex;
+  align-items: center;
+  height: var(--win-title-h, 22px);
+  padding: 0 4px;
+  gap: 4px;
+  flex-shrink: 0;
+  cursor: move;
+  border-bottom: 1px solid rgba(0,0,0,.3);
+  border-radius: var(--win-corner, 0px) var(--win-corner, 0px) 0 0;
+}
+
+.win-active .win-titlebar {
+  background: var(--win-active-bg, #0077cc);
+  color: var(--win-active-fg, #fff);
+}
+
+.win-inactive .win-titlebar {
+  background: var(--win-inactive-bg, #666);
+  color: var(--win-inactive-fg, #ccc);
+}
+
+.win-menu-btn {
+  width: 14px;
+  height: 14px;
+  background: rgba(255,255,255,.2);
+  border: 1px solid rgba(0,0,0,.3);
+  border-radius: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8px;
+}
+
+.win-title {
+  flex: 1;
+  font-size: 11px;
+  font-weight: bold;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.win-buttons { display: flex; gap: 2px; align-items: center; }
+
+.win-btn {
+  width: 16px;
+  height: 14px;
+  border: 1px solid rgba(0,0,0,.4);
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 1px;
+  transition: opacity .1s;
+}
+
+.win-btn:hover { opacity: .7; }
+
+.win-btn-min { background: linear-gradient(to bottom, #888, #666); color: #ddd; }
+.win-btn-max { background: linear-gradient(to bottom, #888, #666); color: #ddd; }
+.win-btn-close { background: linear-gradient(to bottom, #c00, #900); color: #fff; }
+
+/* ── Window body ── */
+.win-body {
+  flex: 1;
+  background: var(--win-body-bg, #f0f0f0);
+  border-radius: 0 0 var(--win-corner, 0px) var(--win-corner, 0px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.win-body-content {
+  font-size: 11px;
+  color: #555;
+  padding: 8px;
+  text-align: center;
+}
+
+/* ── Tray / Bar ── */
+.jwm-tray {
+  position: absolute;
+  left: 0; right: 0;
+  height: var(--tray-h, 28px);
+  background: var(--tray-bg, #333);
+  border: 1px solid var(--tray-outline, #111);
+  display: flex;
+  align-items: center;
+  padding: 0 3px;
+  gap: 2px;
+  z-index: 100;
+  overflow: hidden;
+}
+
+.jwm-tray.tray-bottom { bottom: 0; border-top: 2px solid rgba(255,255,255,.1); }
+.jwm-tray.tray-top { top: 0; border-bottom: 2px solid rgba(255,255,255,.1); }
+
+/* ── Tray items ── */
+.tray-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 7px;
+  height: calc(var(--tray-h, 28px) - 4px);
+  background: var(--traybtn-bg, #3a3a3a);
+  border: 1px solid var(--traybtn-outline, #222);
+  border-radius: 2px;
+  color: var(--traybtn-fg, #fff);
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background .1s;
+}
+
+.tray-btn:hover, .tray-btn.active {
+  background: var(--traybtn-active-bg, #0077cc);
+  color: var(--traybtn-active-fg, #fff);
+}
+
+/* ── Task list ── */
+.tray-tasklist {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.task-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  height: calc(var(--tray-h, 28px) - 4px);
+  background: var(--tasklist-bg, #3a3a3a);
+  border: 1px solid var(--tasklist-outline, #222);
+  border-radius: 2px;
+  color: var(--tasklist-fg, #fff);
+  font-size: 11px;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.task-item.task-active {
+  background: var(--tasklist-active-bg, #555);
+  border-color: var(--tasklist-active-outline, #0077cc);
+  color: var(--tasklist-active-fg, #fff);
+}
+
+.task-item.task-minimized {
+  opacity: .6;
+  font-style: italic;
+  background: var(--tasklist-min-bg, #2a2a2a);
+  color: var(--tasklist-min-fg, #aaa);
+}
+
+/* ── Pager ── */
+.tray-pager {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  border: 1px solid var(--pager-outline, #111);
+  border-radius: 2px;
+  overflow: hidden;
+  height: calc(var(--tray-h, 28px) - 6px);
+}
+
+.pager-desktop {
+  width: 28px;
+  height: 100%;
+  background: var(--pager-bg, #2a2a2a);
+  border-right: 1px solid var(--pager-outline, #111);
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: var(--pager-fg, #aaa);
+  transition: background .1s;
+}
+
+.pager-desktop:last-child { border-right: none; }
+
+.pager-desktop.pager-active {
+  background: var(--pager-active-bg, #004488);
+  color: var(--pager-active-fg, #fff);
+}
+
+.pager-mini-win {
+  position: absolute;
+  background: var(--pager-fg, #888);
+  border: 1px solid rgba(0,0,0,.4);
+  border-radius: 1px;
+  opacity: .7;
+}
+
+/* ── Dock ── */
+.tray-dock {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  border: 1px solid var(--clr-border);
+  border-radius: 2px;
+  padding: 1px 3px;
+  min-width: 24px;
+  height: calc(var(--tray-h, 28px) - 4px);
+}
+
+.dock-icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Clock ── */
+.tray-clock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  height: calc(var(--tray-h, 28px) - 4px);
+  background: var(--clock-bg, #2a2a2a);
+  border: 1px solid var(--clock-outline, #111);
+  border-radius: 2px;
+  color: var(--clock-fg, #fff);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .05em;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── Swallow ── */
+.tray-swallow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: calc(var(--tray-h, 28px) - 4px);
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 2px;
+  font-size: 9px;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.tray-spacer { flex-shrink: 0; }
+
+/* ── Root menu ── */
+.jwm-menu {
+  position: absolute;
+  min-width: 160px;
+  background: var(--menu-bg, #2e2e2e);
+  border: 1px solid var(--menu-outline, #111);
+  box-shadow: var(--shadow-md);
+  z-index: 200;
+  padding: 2px 0;
+  font-size: 12px;
+  color: var(--menu-fg, #ddd);
+  border-radius: 2px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+  position: relative;
+  transition: background .1s;
+}
+
+.menu-item:hover,
+.menu-item.menu-item-active {
+  background: var(--menu-active-bg, #0077cc);
+  color: var(--menu-active-fg, #fff);
+}
+
+.menu-item .menu-icon {
+  width: 14px;
+  height: 14px;
+  background: rgba(255,255,255,.3);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.menu-item .menu-label { flex: 1; }
+.menu-item .menu-arrow { margin-left: auto; opacity: .6; font-size: 10px; }
+
+.menu-separator {
+  height: 1px;
+  background: var(--menu-outline, #444);
+  margin: 3px 8px;
+}
+
+/* ── Submenu ── */
+.jwm-submenu {
+  position: absolute;
+  left: 100%;
+  top: 0;
+}
+
+/* ── Popup / Tooltip ── */
+.jwm-popup {
+  position: absolute;
+  padding: 4px 8px;
+  background: var(--popup-bg, #ffffcc);
+  border: 1px solid var(--popup-outline, #999);
+  border-radius: 2px;
+  font-size: 11px;
+  color: var(--popup-fg, #111);
+  box-shadow: var(--shadow-sm);
+  z-index: 300;
+  pointer-events: none;
+  max-width: 200px;
+}
+
+/* ── Focus indicator ── */
+.focus-ring {
+  position: absolute;
+  border: 2px dashed var(--clr-accent-hi);
+  border-radius: 2px;
+  z-index: 50;
+  pointer-events: none;
+  animation: focus-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes focus-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .4; }
+}
+
+/* ── Snap indicator ── */
+.snap-indicator {
+  position: absolute;
+  border: 2px dashed rgba(0, 200, 100, .7);
+  background: rgba(0,200,100,.1);
+  border-radius: 2px;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* ── Mini behavior panel ── */
+#preview-behavior-panel {
+  position: absolute;
+  bottom: 32px;
+  right: 6px;
+  background: rgba(0,0,0,.75);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 6px 8px;
+  font-size: 10px;
+  color: var(--clr-text-dim);
+  z-index: 150;
+  max-width: 160px;
+}
+
+#preview-behavior-panel h6 {
+  font-size: 10px;
+  color: var(--clr-text-dim);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+#preview-behavior-panel .bprop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+#preview-behavior-panel .bprop .bval {
+  color: var(--clr-accent-hi);
+  font-family: var(--font-mono);
+}
+
+/* ── Dragging state ── */
+.jwm-window.dragging {
+  opacity: .88;
+  cursor: move !important;
+  z-index: 99 !important;
+  box-shadow: 6px 8px 24px rgba(0,0,0,.7), inset 1px 1px 0 rgba(255,255,255,.15) !important;
+  pointer-events: none; /* let mousemove pass through during drag */
+}
+
+/* Prevent text selection and cursor flicker while dragging */
+#jwm-preview.drag-active,
+#jwm-preview.drag-active * {
+  user-select: none !important;
+  cursor: move !important;
+}

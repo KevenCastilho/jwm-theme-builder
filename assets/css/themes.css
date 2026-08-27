@@ -1,0 +1,83 @@
+/* themes.css — Theme-specific overrides and preview variable injection */
+
+/* Bootstrap overrides to match JWM aesthetic */
+.modal-content { background: var(--clr-panel); }
+.modal-header { border-bottom-color: var(--clr-border); }
+.modal-footer { border-top-color: var(--clr-border); }
+
+.btn-close { filter: invert(.7); }
+.btn-close:hover { filter: invert(.9); }
+
+/* Bootstrap alert overrides */
+.alert { border-radius: var(--radius-sm); font-size: 12px; padding: 6px 10px; }
+
+/* Bootstrap tooltip overrides */
+.tooltip-inner {
+  background: var(--clr-panel-alt);
+  color: var(--clr-text);
+  border: 1px solid var(--clr-border);
+  font-size: 11px;
+  max-width: 220px;
+  text-align: left;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+}
+
+.tooltip.bs-tooltip-top .tooltip-arrow::before { border-top-color: var(--clr-border); }
+.tooltip.bs-tooltip-bottom .tooltip-arrow::before { border-bottom-color: var(--clr-border); }
+.tooltip.bs-tooltip-start .tooltip-arrow::before { border-left-color: var(--clr-border); }
+.tooltip.bs-tooltip-end .tooltip-arrow::before { border-right-color: var(--clr-border); }
+
+/* ── Preview CSS variables updated by JS ── */
+/* These get injected as custom props on #jwm-preview by preview-renderer.js */
+
+/* Decorations motif style */
+.preview-motif .win-titlebar {
+  background: linear-gradient(to bottom,
+    var(--win-active-bg, #3a6ea5) 0%,
+    var(--win-active-bg-end, #204b87) 100%
+  ) !important;
+}
+
+.preview-motif .win-inactive .win-titlebar {
+  background: linear-gradient(to bottom,
+    var(--win-inactive-bg, #7a7a7a) 0%,
+    var(--win-inactive-bg-end, #555) 100%
+  ) !important;
+}
+
+.preview-motif .win-btn {
+  background: linear-gradient(to bottom, #aaa, #888);
+  border-width: 2px;
+  border-style: outset;
+}
+
+.preview-motif .tray-btn {
+  border-width: 2px;
+  border-style: outset;
+  border-color: rgba(255,255,255,.25) rgba(0,0,0,.4) rgba(0,0,0,.4) rgba(255,255,255,.25);
+}
+
+/* Decorations flat style */
+.preview-flat .win-titlebar {
+  background: var(--win-active-bg, #0077cc) !important;
+}
+
+.preview-flat .win-inactive .win-titlebar {
+  background: var(--win-inactive-bg, #666) !important;
+}
+
+/* ── Invert highlight */
+.preview-inactive-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.15);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Opacity simulation */
+.jwm-window[data-opacity] .win-body,
+.jwm-window[data-opacity] .win-titlebar {
+  opacity: var(--win-opacity, 1);
+}

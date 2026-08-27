@@ -1,0 +1,375 @@
+/* components.css — Buttons, badges, notifications, misc UI components */
+
+/* ── Buttons ── */
+.btn-jwm {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--clr-border);
+  background: var(--clr-panel-alt);
+  color: var(--clr-text);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  white-space: nowrap;
+}
+
+.btn-jwm:hover {
+  background: var(--clr-border);
+  border-color: var(--clr-border-hi);
+  color: var(--clr-text-hi);
+}
+
+.btn-jwm.btn-primary {
+  background: var(--clr-accent-dim);
+  border-color: var(--clr-accent);
+  color: #b0d0f0;
+}
+
+.btn-jwm.btn-primary:hover {
+  background: var(--clr-accent);
+  color: #fff;
+}
+
+.btn-jwm.btn-danger {
+  background: rgba(168,32,32,.2);
+  border-color: var(--clr-danger);
+  color: #f08080;
+}
+
+.btn-jwm.btn-danger:hover {
+  background: var(--clr-danger);
+  color: #fff;
+}
+
+.btn-jwm.btn-sm { padding: 2px 7px; font-size: 11px; }
+.btn-jwm .icon { width: 13px; height: 13px; }
+
+/* ── Badges ── */
+.badge-jwm {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 10px;
+  border-radius: 10px;
+  background: var(--clr-border);
+  color: var(--clr-text-dim);
+  vertical-align: middle;
+  letter-spacing: .02em;
+}
+
+.badge-jwm.badge-info { background: var(--clr-accent-dim); color: var(--clr-accent-hi); }
+.badge-jwm.badge-warn { background: rgba(122,92,0,.3); color: var(--clr-warn-hi); }
+.badge-jwm.badge-danger { background: rgba(168,32,32,.2); color: #f08080; }
+
+/* ── Notification toasts ── */
+#notifications-container {
+  position: fixed;
+  bottom: 36px;
+  right: 12px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.jwm-toast {
+  min-width: 220px;
+  max-width: 320px;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  background: var(--clr-panel-alt);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateX(20px);
+  transition: opacity .2s, transform .2s;
+}
+
+.jwm-toast.show { opacity: 1; transform: translateX(0); }
+.jwm-toast.hiding { opacity: 0; transform: translateX(20px); }
+
+.jwm-toast .icon { width: 14px; height: 14px; flex-shrink: 0; margin-top: 1px; }
+.jwm-toast.toast-success .icon { color: var(--clr-success-hi); }
+.jwm-toast.toast-error .icon { color: var(--clr-danger-hi); }
+.jwm-toast.toast-warn .icon { color: var(--clr-warn-hi); }
+.jwm-toast.toast-info .icon { color: var(--clr-accent-hi); }
+
+.jwm-toast.toast-success { border-color: var(--clr-success); }
+.jwm-toast.toast-error { border-color: var(--clr-danger); }
+.jwm-toast.toast-warn { border-color: var(--clr-warn); }
+.jwm-toast.toast-info { border-color: var(--clr-accent); }
+
+/* ── Separator strip ── */
+.section-sep {
+  height: 1px;
+  background: var(--clr-border);
+  margin: 6px 0;
+}
+
+/* ── Inline error ── */
+.field-error {
+  font-size: 11px;
+  color: #f08080;
+  margin-top: 2px;
+  display: none;
+}
+
+.field-error.visible { display: block; }
+
+/* ── Repeatable list items ── */
+.repeatable-list { display: flex; flex-direction: column; gap: 4px; }
+
+.repeatable-item {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  background: var(--clr-inset);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  padding: 4px 6px;
+}
+
+.repeatable-item .drag-handle {
+  cursor: grab;
+  color: var(--clr-text-dim);
+  padding: 0 3px;
+  display: flex;
+  align-items: center;
+}
+
+.repeatable-item .drag-handle:active { cursor: grabbing; }
+.repeatable-item .drag-handle .icon { width: 12px; height: 12px; }
+
+.repeatable-item .item-content { flex: 1; min-width: 0; }
+
+.repeatable-item .item-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Collapsible sub-section ── */
+.sub-section {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.sub-section-header {
+  padding: 5px 8px;
+  background: var(--clr-panel-alt);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--clr-text);
+  user-select: none;
+}
+
+.sub-section-body { padding: 8px; background: var(--clr-inset); }
+
+/* ── Color field with picker ── */
+.color-field-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.color-field-wrap input[type="color"] {
+  width: 28px;
+  height: 24px;
+  padding: 1px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  background: var(--clr-inset);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.color-field-wrap .color-text {
+  flex: 1;
+}
+
+.gradient-toggle {
+  font-size: 11px;
+  color: var(--clr-accent-hi);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gradient-fields {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.gradient-fields .sep-label {
+  font-size: 11px;
+  color: var(--clr-text-dim);
+}
+
+/* ── Preview mode buttons ── */
+.preview-mode-btn {
+  padding: 3px 9px;
+  font-size: 11px;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-sm);
+  background: var(--clr-panel-alt);
+  color: var(--clr-text-dim);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.preview-mode-btn:hover { border-color: var(--clr-accent); color: var(--clr-text); }
+.preview-mode-btn.active {
+  background: var(--clr-accent-dim);
+  border-color: var(--clr-accent);
+  color: var(--clr-accent-hi);
+}
+
+/* ── Mode toggle pill ── */
+.mode-pill {
+  display: flex;
+  align-items: center;
+  background: var(--clr-inset);
+  border: 1px solid var(--clr-border);
+  border-radius: 20px;
+  padding: 2px;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.mode-pill-btn {
+  padding: 3px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--clr-text-dim);
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  letter-spacing: .02em;
+  line-height: 1.4;
+}
+
+.mode-pill-btn:hover:not(.active) {
+  color: var(--clr-text);
+}
+
+.mode-pill-btn.active {
+  background: var(--clr-accent);
+  color: #fff;
+  cursor: default;
+}
+
+/* ── Basic mode panel ── */
+#basic-panel {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* extra bottom padding so last card clears the fixed download button */
+  padding: 10px 10px 68px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 0;
+}
+
+.basic-card {
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  background: var(--clr-panel-alt);
+  overflow: hidden;
+  /* prevent cards from shrinking — forces scroll instead */
+  flex-shrink: 0;
+}
+
+.basic-card-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  background: var(--clr-inset);
+  border-bottom: 1px solid var(--clr-border);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--clr-text-hi);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.basic-card-header .icon {
+  width: 13px;
+  height: 13px;
+  color: var(--clr-accent-hi);
+  flex-shrink: 0;
+}
+
+.basic-card-body {
+  padding: 8px 10px 10px;
+}
+
+/* ── Basic mode download button area ── */
+#basic-download-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 10px;
+  background: linear-gradient(to top, var(--clr-panel) 60%, transparent);
+  border-top: 1px solid var(--clr-border);
+}
+
+#btn-basic-download {
+  width: 100%;
+  background: var(--clr-danger);
+  color: #fff;
+  border: 1px solid #8b0000;
+  border-radius: var(--radius-md);
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+#btn-basic-download:hover {
+  background: var(--clr-danger-hi);
+  box-shadow: 0 0 8px rgba(168,32,32,.5);
+}
+
+#btn-basic-download .icon { color: #fff; }
+
+/* ── Validation summary ── */
+#validation-summary {
+  padding: 6px 10px;
+  font-size: 11px;
+  background: rgba(168,32,32,.12);
+  border-top: 1px solid var(--clr-danger);
+  color: #f08080;
+  display: none;
+}
+
+#validation-summary.visible { display: block; }
+#validation-summary ul { margin: 4px 0 0 16px; }

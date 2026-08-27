@@ -1,0 +1,50 @@
+/* responsive.css — Compact mode for smaller screens */
+
+@media (max-width: 900px) {
+  :root { --panel-w: 280px; }
+
+  .accordion-button { font-size: 11px; padding: 6px 8px; }
+  .accordion-body { padding: 8px 8px 10px; }
+
+  .jwm-window { min-width: 90px; }
+  .win-title { font-size: 10px; }
+
+  #preview-toolbar { gap: 4px; }
+  .preview-mode-btn { padding: 2px 6px; font-size: 10px; }
+}
+
+@media (max-width: 700px) {
+  :root { --panel-w: 100%; }
+
+  #app-content { flex-direction: column; }
+
+  #config-panel {
+    width: 100% !important;
+    height: 50vh;
+    border-right: none;
+    border-bottom: 1px solid var(--clr-border);
+    max-width: none;
+  }
+
+  #panel-resize-handle { display: none; }
+
+  #preview-panel { height: 50vh; }
+
+  .jwm-menu { font-size: 11px; }
+  .task-item { max-width: 80px; }
+}
+
+@media (max-height: 500px) {
+  :root {
+    --header-h: 32px;
+    --footer-h: 22px;
+  }
+
+  .accordion-button { padding: 5px 8px; }
+  .accordion-body { padding: 6px 8px 8px; }
+}
+
+/* High-DPI sharpness */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .win-btn, .tray-btn, .menu-item { -webkit-font-smoothing: subpixel-antialiased; }
+}

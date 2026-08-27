@@ -1,0 +1,209 @@
+/* layout.css — Main application layout */
+
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+#app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  background: var(--clr-panel);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 0 12px;
+  flex-shrink: 0;
+  z-index: 10;
+  box-shadow: var(--shadow-sm);
+}
+
+#app-header .app-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--clr-text-hi);
+  letter-spacing: .02em;
+}
+
+#app-header .app-logo span.brand-accent { color: var(--clr-accent-hi); }
+
+#app-header .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ── Content area ── */
+#app-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── Left panel (configuration) ── */
+#config-panel {
+  width: var(--panel-w);
+  min-width: 280px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  background: var(--clr-panel);
+  border-right: 1px solid var(--clr-border);
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+
+#panel-search-bar {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--clr-border);
+  flex-shrink: 0;
+  background: var(--clr-panel-alt);
+}
+
+#panel-search-bar .search-wrap {
+  position: relative;
+}
+
+#panel-search-bar .search-wrap .icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--clr-text-dim);
+  width: 14px;
+  height: 14px;
+}
+
+#search-input {
+  width: 100%;
+  padding: 5px 8px 5px 28px;
+  background: var(--clr-inset);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  color: var(--clr-text);
+  font-size: 12px;
+  transition: border-color var(--transition);
+}
+
+#search-input:focus {
+  border-color: var(--clr-accent);
+  outline: none;
+}
+
+#search-input::placeholder { color: var(--clr-text-dim); }
+
+#accordion-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 6px 0 60px 0;
+}
+
+#panel-xml-btn-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 10px;
+  background: linear-gradient(to top, var(--clr-panel) 60%, transparent);
+  border-top: 1px solid var(--clr-border);
+}
+
+#btn-open-xml {
+  width: 100%;
+  background: var(--clr-danger);
+  color: #fff;
+  border: 1px solid #8b0000;
+  border-radius: var(--radius-md);
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background var(--transition), box-shadow var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+#btn-open-xml:hover {
+  background: var(--clr-danger-hi);
+  box-shadow: 0 0 8px rgba(168,32,32,.5);
+}
+
+#btn-open-xml .icon { color: #fff; }
+
+/* ── Resize handle ── */
+#panel-resize-handle {
+  width: 4px;
+  cursor: col-resize;
+  background: transparent;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 5;
+  transition: background var(--transition);
+}
+
+#panel-resize-handle:hover { background: var(--clr-accent); }
+
+/* ── Right panel (preview) ── */
+#preview-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--clr-bg);
+  min-width: 0;
+}
+
+#preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--clr-panel);
+  border-bottom: 1px solid var(--clr-border);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+#preview-toolbar label {
+  font-size: 11px;
+  color: var(--clr-text-dim);
+  margin-right: 2px;
+}
+
+#preview-canvas-wrap {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  background: #0d0d0d;
+}
+
+/* ── Footer ── */
+#app-footer {
+  height: var(--footer-h);
+  background: var(--clr-panel);
+  border-top: 1px solid var(--clr-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--clr-text-dim);
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 0 12px;
+}
+
+#app-footer .sep { opacity: .4; }

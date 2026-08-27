@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="language" content="Portuguese">
+  <meta name="robots" content="index, follow">
+
+  <title>JWM Theme Builder — Criador visual de temas para JWM</title>
+
+  <meta name="title" content="JWM Theme Builder — Criador visual de temas para JWM">
+  <meta name="description" content="JWM Theme Builder: ferramenta visual para criar, editar, visualizar e exportar arquivos .jwmrc para o JWM (Joe's Window Manager). Personalize cores, fontes, janelas, menus, barra de tarefas e muito mais, sem editar XML manualmente.">
+  <meta name="keywords" content="JWM, Joe's Window Manager, jwmrc, theme builder, criador de tema, X11, Linux, window manager, gerenciador de janelas, configuração, XML, desktop, customização, cores, fontes, tray, menu, taskbar, pager, preview, exportar, importar, Keven Castilho">
+  <meta name="author" content="Keven Castilho">
+  <meta name="image" content="https://kevencastilho.com.br/Projetos/Sites/jwm-theme-builder/assets/images/thumb.png">
+
+  <!-- Schema.org for Google -->
+  <meta itemprop="name" content="JWM Theme Builder">
+  <meta itemprop="description" content="Ferramenta visual para criar, editar e exportar temas .jwmrc para o JWM (Joe's Window Manager). Configure janelas, menus, barra de tarefas, cores, fontes e área de trabalho com preview em tempo real.">
+  <meta itemprop="image" content="https://kevencastilho.com.br/Projetos/Sites/jwm-theme-builder/assets/images/thumb.png">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="JWM Theme Builder — Criador visual de temas para JWM">
+  <meta name="twitter:description" content="Crie, edite e exporte arquivos .jwmrc para o JWM visualmente, com preview em tempo real. Sem editar XML na mão.">
+  <meta name="twitter:site" content="@kevencastilho">
+  <meta name="twitter:creator" content="@kevencastilho">
+  <meta name="twitter:image" content="https://kevencastilho.com.br/Projetos/Sites/jwm-theme-builder/assets/images/thumb.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="JWM Theme Builder — Criador visual de temas para JWM">
+  <meta property="og:description" content="Ferramenta visual para criar, editar e exportar arquivos .jwmrc para o JWM (Joe's Window Manager). Configure janelas, menus, barra de tarefas, cores, fontes e área de trabalho com preview em tempo real.">
+  <meta property="og:image" content="https://kevencastilho.com.br/Projetos/Sites/jwm-theme-builder/assets/images/thumb.png">
+  <meta property="og:url" content="https://kevencastilho.com.br/Projetos/Sites/jwm-theme-builder/">
+  <meta property="og:site_name" content="JWM Theme Builder">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:type" content="website">
+
+  <!-- Vendor CSS -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/highlight/styles/default.min.css">
+  <link rel="stylesheet" href="assets/vendor/lucide-font/lucide.css">
+
+  <!-- App CSS -->
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/preview.css">
+  <link rel="stylesheet" href="assets/css/modal-editor.css">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ── Header ── -->
+  <header id="app-header">
+    <div class="app-logo">
+      <i class="icon icon-monitor" aria-hidden="true"></i>
+      <span>JWM <span class="brand-accent">Theme</span> Builder</span>
+    </div>
+    <div class="header-actions">
+      <!-- Mode toggle pill -->
+      <div class="mode-pill" id="mode-pill" title="Alternar entre modo Básico e Avançado" role="group" aria-label="Modo de edição">
+        <button class="mode-pill-btn active" data-mode="basic"    id="mode-btn-basic">Básico</button>
+        <button class="mode-pill-btn"        data-mode="advanced" id="mode-btn-advanced">Avançado</button>
+      </div>
+
+      <button class="btn-jwm" id="btn-import-xml" title="Importar arquivo .jwmrc existente">
+        <i class="icon icon-code" aria-hidden="true"></i> Importar
+      </button>
+      <button class="btn-jwm btn-primary" id="btn-download" title="Baixar .jwmrc (Ctrl+S)">
+        <i class="icon icon-download" aria-hidden="true"></i> Baixar .jwmrc
+      </button>
+      <button class="btn-jwm" id="btn-reset" title="Resetar para o tema padrão">
+        <i class="icon icon-x" aria-hidden="true"></i> Reset
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Content ── -->
+  <main id="app-content">
+
+    <!-- Left Panel: Configuration -->
+    <aside id="config-panel" role="complementary" aria-label="Configurações JWM">
+
+      <!-- Search -->
+      <div id="panel-search-bar">
+        <div class="search-wrap">
+          <i class="icon icon-search" aria-hidden="true"></i>
+          <input type="text" id="search-input" placeholder="Buscar configuração…" autocomplete="off" spellcheck="false">
+        </div>
+      </div>
+
+      <!-- Basic mode panel -->
+      <div id="basic-panel" style="display:none" role="region" aria-label="Configurações básicas JWM">
+        <!-- Built by basic-mode.js -->
+      </div>
+
+      <!-- Basic mode download button (bottom, replaces xml btn) -->
+      <div id="basic-download-area" style="display:none">
+        <button id="btn-basic-download">
+          <i class="icon icon-download" aria-hidden="true"></i>
+          Baixar .jwmrc
+        </button>
+      </div>
+
+      <!-- Accordion (advanced mode) -->
+      <div id="accordion-container" role="region" aria-label="Seções de configuração">
+        <!-- Built by accordion-renderer.js -->
+      </div>
+
+      <!-- XML Editor trigger (advanced mode only) -->
+      <div id="panel-xml-btn-area">
+        <button id="btn-open-xml">
+          <i class="icon icon-code" aria-hidden="true"></i>
+          Editar XML diretamente (Ctrl+Shift+X)
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- Resize handle -->
+    <div id="panel-resize-handle" role="separator" aria-label="Redimensionar painel" tabindex="0"></div>
+
+    <!-- Right Panel: Preview -->
+    <section id="preview-panel" role="main" aria-label="Preview do desktop JWM">
+
+      <!-- Preview toolbar -->
+      <div id="preview-toolbar">
+        <label>Preview:</label>
+        <button class="preview-mode-btn active" data-mode="normal" title="Modo normal">Normal</button>
+        <button class="preview-mode-btn" data-mode="menus"  title="Mostrar menus abertos">Menus</button>
+        <button class="preview-mode-btn" data-mode="popups" title="Mostrar popups/tooltips">Popups</button>
+        <button class="preview-mode-btn" data-mode="states" title="Mostrar estados de janelas">Estados</button>
+        <span class="ms-auto small text-muted d-none d-sm-block">Arraste janelas no preview</span>
+      </div>
+
+      <!-- Preview canvas -->
+      <div id="preview-canvas-wrap">
+        <div id="jwm-preview" aria-label="Simulação do desktop JWM">
+          <div id="jwm-desktop"></div>
+          <!-- Windows, tray, menus rendered by preview-renderer.js -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer id="app-footer">
+    <span>JWM Theme Builder</span>
+    <span class="sep">•</span>
+    <span>criado por <strong>Keven Castilho</strong></span>
+    <span class="sep">•</span>
+    <span id="footer-year"></span>
+  </footer>
+
+</div><!-- #app -->
+
+<!-- ── Validation summary (floating) ── -->
+<div id="validation-summary" role="alert" aria-live="polite"></div>
+
+<!-- ── Notifications container ── -->
+<div id="notifications-container" aria-live="polite" aria-atomic="false"></div>
+
+<!-- ── XML Editor Modal ── -->
+<div class="modal fade" id="xml-editor-modal" tabindex="-1" aria-labelledby="xml-editor-label" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title" id="xml-editor-label">
+          <i class="icon icon-code" aria-hidden="true"></i>
+          Editor XML — <code>.jwmrc</code>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Editor tabs -->
+        <div class="editor-tabs">
+          <button class="editor-tab active" data-mode="edit">Editar</button>
+          <button class="editor-tab" data-mode="view">Visualizar com highlight</button>
+        </div>
+
+        <!-- XML status bar -->
+        <div id="xml-status-bar">
+          <span id="xml-valid-indicator" class="valid">
+            <i class="icon icon-check" aria-hidden="true"></i> XML válido
+          </span>
+          <span id="xml-error-msg"></span>
+          <span id="xml-line-count" class="ms-auto">0 linhas</span>
+        </div>
+
+        <!-- Editor area -->
+        <div class="editor-area">
+
+          <!-- Edit pane -->
+          <div id="xml-edit-pane">
+            <textarea id="xml-textarea" spellcheck="false" autocomplete="off" autocorrect="off"
+              aria-label="Editor XML" placeholder="<!-- XML gerado aparecerá aqui -->"></textarea>
+          </div>
+
+          <!-- View pane (highlight.js) -->
+          <div id="xml-view-pane" style="display:none">
+            <pre><code id="xml-code-block" class="language-xml"></code></pre>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="footer-left">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-apply-xml">
+            Aplicar XML
+          </button>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="btn-modal-copy">
+          <i class="icon icon-copy" aria-hidden="true"></i> Copiar
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-modal-download">
+          <i class="icon icon-download" aria-hidden="true"></i> Baixar .jwmrc
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Fechar</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ── Vendor JS ── -->
+<script src="assets/vendor/jquery/jquery.min.js"></script>
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="assets/vendor/highlight/highlight.min.js"></script>
+
+<!-- ── Core JS ── -->
+<script src="assets/js/core/constants.js"></script>
+<script src="assets/js/core/state.js"></script>
+<script src="assets/js/core/events.js"></script>
+<script src="assets/js/core/utils.js"></script>
+<script src="assets/js/core/validators.js"></script>
+<script src="assets/js/core/storage.js"></script>
+<script src="assets/js/core/xml-builder.js"></script>
+<script src="assets/js/core/xml-parser.js"></script>
+<script src="assets/js/core/sync-engine.js"></script>
+
+<!-- ── Data JS ── -->
+<script src="assets/js/data/constants-extended.js" onerror="void(0)"></script>
+<script src="assets/js/data/jwm-schema.js"></script>
+<script src="assets/js/data/default-theme.js"></script>
+<script src="assets/js/data/sample-desktop.js"></script>
+<script src="assets/js/data/help-texts.js"></script>
+
+<!-- ── UI JS ── -->
+<script src="assets/js/ui/notifications.js"></script>
+<script src="assets/js/ui/tooltips.js"></script>
+<script src="assets/js/ui/download.js"></script>
+<script src="assets/js/ui/font-picker.js"></script>
+<script src="assets/js/ui/field-handlers.js"></script>
+<script src="assets/js/ui/accordion-renderer.js"></script>
+<script src="assets/js/ui/form-builder.js"></script>
+<script src="assets/js/ui/preview-renderer.js"></script>
+<script src="assets/js/ui/preview-interactions.js"></script>
+<script src="assets/js/ui/modal-editor.js"></script>
+<script src="assets/js/ui/basic-mode.js"></script>
+
+<!-- ── App bootstrap ── -->
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

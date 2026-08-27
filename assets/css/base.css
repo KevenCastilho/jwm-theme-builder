@@ -1,0 +1,73 @@
+/* base.css — Reset, variables, root-level tokens */
+
+:root {
+  --clr-bg:         #1a1a1a;
+  --clr-panel:      #242424;
+  --clr-panel-alt:  #2c2c2c;
+  --clr-border:     #3a3a3a;
+  --clr-border-hi:  #4a4a4a;
+  --clr-text:       #d4d4d4;
+  --clr-text-dim:   #888;
+  --clr-text-hi:    #f0f0f0;
+  --clr-accent:     #3d7abf;
+  --clr-accent-hi:  #4f94d9;
+  --clr-accent-dim: #1e3a5f;
+  --clr-danger:     #a82020;
+  --clr-danger-hi:  #c0392b;
+  --clr-success:    #2e7d32;
+  --clr-success-hi: #43a047;
+  --clr-warn:       #7a5c00;
+  --clr-warn-hi:    #f9a825;
+  --clr-inset:      #111;
+
+  --font-ui:   'Segoe UI', 'Liberation Sans', sans-serif;
+  --font-mono: 'Consolas', 'Liberation Mono', monospace;
+
+  --radius-sm:  2px;
+  --radius-md:  4px;
+  --radius-lg:  6px;
+  --shadow-sm:  0 1px 2px rgba(0,0,0,.5);
+  --shadow-md:  0 2px 8px rgba(0,0,0,.6);
+  --shadow-lg:  0 4px 20px rgba(0,0,0,.7);
+
+  --panel-w:    340px;
+  --footer-h:   28px;
+  --header-h:   40px;
+  --transition: .12s ease;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--clr-text);
+  background: var(--clr-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--clr-accent-hi); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 1px;
+}
+
+/* Thin scrollbar for panels */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--clr-inset); }
+::-webkit-scrollbar-thumb { background: var(--clr-border-hi); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--clr-text-dim); }
+
+/* Utility: visually hidden */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}
+
+/* Highlight match */
+.search-match { background: rgba(61,122,191,.35); border-radius: 2px; }
